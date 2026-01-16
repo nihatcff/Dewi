@@ -1,0 +1,35 @@
+﻿@model List<ProfessionGetVM>
+
+
+<div class="contact">
+	<div class="row">
+
+		<div><h2>Professions Table</h2></div>
+		<a asp-action="Create" style="font-size:larger" class="btn btn-success">Create a new Profession</a>
+
+		<table class="table table-dark table-striped">
+			<thead>
+				<tr>
+					<th scope="col">Id</th>
+					<th scope="col">Profession Name</th>
+					<th scope="col">Actions</th>
+				</tr>
+			</thead>
+			<tbody>
+				@foreach (var profession in Model)
+				{
+					<tr>
+						<th scope="row">@profession.Id</th>
+						<td>@profession.Name</td>
+						<td>
+							<a asp-action="Update" asp-route-id="@profession.Id" class="btn btn-warning">Update</a>
+							<a asp-action="Delete" asp-route-id="@profession.Id" class="btn btn-danger">Delete</a>
+						</td>
+					</tr>
+				}
+
+			</tbody>
+		</table>
+
+	</div>
+</div>
